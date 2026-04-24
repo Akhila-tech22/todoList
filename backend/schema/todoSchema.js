@@ -9,7 +9,7 @@ const todoSchema = new mongoose.Schema({
 
   todos: [
     {
-       _id: mongoose.Schema.Types.ObjectId,
+      
       title: {
         type: String,
         required: true,

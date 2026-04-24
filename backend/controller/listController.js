@@ -15,6 +15,7 @@ export const list  = async (req,res,next) => {
     }
 
         const todos = list.todos;
+        console.log(todos)
         return res.status(200).json({todos})
 
 
@@ -47,10 +48,10 @@ export const addTodo = async (req,res,next) => {
             return res.status(400).json({message : "Already Listed This List, Try Another One"})
         }
         const lowerTitle = title.toLowerCase();
-         list.todos.push({lowerTitle});
+         list.todos.push({title : lowerTitle});
          await list.save();
-
-         return res.status(200).json({message : "List Added Successfully"})
+            const newList = list.todos;  // whole list
+         return res.status(200).json({message : "List Added Successfully", newList})
 
     }catch(err) {
         next(err)
@@ -74,8 +75,8 @@ export const updateTodo = async (req,res,next) => {
             return res.status(400).json({message : "Duplicate!"})
         }
         const lowerTitle = title.toLowerCase();
-       await List.updateOne({user : userId, 'todos._id' : id} , {$set : {'todos.$.title' : lowerTitle}})
-        return res.status(200).json({message : "List Updated Successfully"})
+      const update=  await List.updateOne({user : userId, 'todos._id' : id} , {$set : {'todos.$.title' : lowerTitle}})
+        return res.status(200).json({message : "List Updated Successfully",update })  // one updated todo
 
 
     }catch(err) {
@@ -99,7 +100,7 @@ export const deleteTodo = async (req,res,next) => {
         }
 
         
-        return res.status(200).json({message : "List deleted Successfully"})
+        return res.status(200).json({message : "List deleted Successfully" , id})
 
     }catch(err) {
         next(err)

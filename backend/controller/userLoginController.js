@@ -55,6 +55,7 @@ export const login = async (req,res,next) => {
         if(!user) {
             return res.status(404).json({message : "User not found"})
         }
+
         const hasPass = await bcrypt.compare(password, user.password)
         if(!hasPass) {
             return res.status(400).json({message : "Password is incorrect"})

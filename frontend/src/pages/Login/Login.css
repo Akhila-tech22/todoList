@@ -1,0 +1,55 @@
+.login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100wh;
+    background: linear-gradient(135deg, #232526, #414345);
+}
+.log-main{
+    border: 2px black solid;
+    width: 28%;
+    border-radius: 10px;
+    height: auto;
+}
+.log-main h1 {
+    font-weight: bold;
+    text-align: center;
+    margin: 20px;
+    color: #fff;
+}
+.log-input{
+    margin: 25px;
+}
+.log-input label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 20px;
+    color: grey;
+}
+.log-input input {
+    margin-bottom: 15px;
+    width: 355px;
+    height: 40px;
+    border-radius: 5px;
+}
+.log-btn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.log-btn button {
+    width: 184px;
+    height: 46px;
+    border-radius: 5px;
+}
+.log-text{
+    font-size: 10px;
+    text-align: center;
+    margin-top: 22px;
+    margin-bottom: 17px;
+}
+.log-text span {
+    color: gray;
+    cursor: pointer;
+}

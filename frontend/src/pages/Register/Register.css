@@ -1,0 +1,64 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.reg-body{
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #232526, #414345);
+}
+.reg-main {
+    border: 2px black solid;
+    border-radius: 10px;
+    width: 28%;
+    height: 65%;
+}
+.reg-main h1 {
+    text-align: center;
+    margin-top: 43px;
+    margin-bottom: 0;
+    font-weight: bold;
+    color: aliceblue;
+}
+.reg-input {
+       margin-left: 41px;
+    margin-top: 2px;
+}
+
+.reg-input label {
+    display: block;
+    color: grey;
+    padding-top: 15px;
+}
+.reg-input input {
+    width: 90%;
+    height: 30px;
+    margin-top: 15px;
+    border-radius: 5px;
+}
+.reg-button {
+display: flex;
+    margin-top: 31px;
+    justify-content: center;
+
+}
+
+.reg-button button {
+       padding: 8px 20px;
+    width: 30%;
+    border-radius: 3px;
+}
+.reg-text h2 {
+        font-size: 14px;
+    text-align: center;
+    margin-top: 36px;
+}
+
+.reg-text span {
+    color: grey;
+    cursor: pointer;
+}
