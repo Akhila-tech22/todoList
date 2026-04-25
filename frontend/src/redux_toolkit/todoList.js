@@ -1,12 +1,13 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from 'axios'
+import { act } from "react";
 
 export const showTodo = createAsyncThunk(
     '/list',
     async(_, {rejectWithValue, getState }) => {
 
         const token = getState().userAuth.token;
-        console.log("TOKEN:", token)
+       
         try{
             const res = await axios.get('http://localhost:3000/list',
            { headers : {Authorization: `Bearer ${token}`}
@@ -55,19 +56,61 @@ export const updateTodo = createAsyncThunk(
 )
 
 export const deleteTodo = createAsyncThunk(
-    'delete',
-    async(id , {rejectWithValue}) => {
-            const token = getState().userAuth.token;
-        try{
-        const res = await axios.delete('http://localhost:3000/delete' , id , 
-            {headers : {Authorization : `Bearer ${token}`}}
-        )
+  'delete',
+  async (id, { rejectWithValue, getState }) => {
+    const token = getState().userAuth.token;
 
-        return res.data;
+    try {
+      const res = await axios.delete(
+        'http://localhost:3000/delete',
+        {
+          headers: { Authorization: `Bearer ${token}` },
+          data: { id }   
+        }
+      );
+
+      return res.data;
+    } catch (err) {
+      return rejectWithValue(err.response?.data?.message || "Something Wrong")
+    }
+  }
+)
+
+export const handleTick = createAsyncThunk(
+    '/tick', 
+    async(id , {rejectWithValue , getState}) => {
+        const token = getState().userAuth.token;
+        
+
+        try{
+            const res = await axios.post(`http://localhost:3000/tick/${id}` , {},
+                {headers : {Authorization : `Bearer ${token}`}}
+            )
+   
+            return res.data;
         }catch(err) {
-            return rejectWithValue(err.response?.data?.message || "Something Wrong")
+            console.log("TICK ERROR:", err)     
+            return rejectWithValue(err.message || "Something error")
         }
     }
+)
+
+export const updateTheme = createAsyncThunk(
+  '/theme',
+  async (theme, { rejectWithValue, getState }) => {
+    const token = getState().userAuth.token;
+
+    try {
+      const res = await axios.post(
+        'http://localhost:3000/theme',
+        { theme },
+        { headers: { Authorization: `Bearer ${token}` } }
+      )
+      return res.data;
+    } catch (err) {
+      return rejectWithValue(err.response?.data?.message || "Internal Issues")
+    }
+  }
 )
 
 
@@ -76,7 +119,8 @@ const todoAuth = createSlice({
     initialState : {
          todos: [],
             loading: false,
-         error: null
+         error: null,
+         theme : 'light'
     },
     reducers : {},
     extraReducers : (builder) => {
@@ -119,24 +163,53 @@ const todoAuth = createSlice({
         .addCase(updateTodo.fulfilled, (state, action) => {
             state.error = null;
             state.loading = false;
-            state.todos.map(todo => todo._id ===action.payload._id ? {...todo , title : action.payload.title} : todo)
+           
+            state.todos = state.todos.map(todo => todo._id ===action.payload.id ? {...todo , title : action.payload.title} : todo)
         })
 
         //delete
         .addCase(deleteTodo.pending , (state) => {
             state.error = null;
             state.loading = true;
+           
             
         })
         .addCase(deleteTodo.fulfilled , (state, action) => {
             state.error = null;
             state.loading = false;
-            state.todos.filter(todo => todo._id !== action.payload.id)
+            state.todos  = state.todos.filter(todo => todo._id !== action.payload.id)
         })
         .addCase(deleteTodo.rejected , (state, action) => {
             state.error = action.payload;
             state.loading = false;
         })
+
+        //tick
+        .addCase(handleTick.pending , (state) => {
+            state.error = null;
+        })
+.addCase(handleTick.fulfilled, (state, action) => {
+  
+    const index = state.todos.findIndex(
+        todo => todo._id.toString() === action.payload.id
+    );
+   
+    if (index !== -1) {
+        state.todos[index].completed = !state.todos[index].completed;
+    }
+})
+       .addCase(handleTick.rejected , (state , action) => {
+   
+    state.error = action.payload
+})
+
+    //theme
+        .addCase(updateTheme.pending , (state) => {
+            state.error = null;
+        })
+        .addCase(updateTheme.fulfilled , (state, action) => {
+                state.theme = action.payload.theme
+        } )
     }
 })
 

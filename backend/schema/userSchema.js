@@ -18,8 +18,13 @@ const userSchema = new mongoose.Schema(
     password: {
       type: String,
       required: true
-    }
+    },
+    theme : {
+      type : String,
+      require: true
+    },
   },
+  
   { timestamps: true }
 );
 
